@@ -1,13 +1,13 @@
 ---
 layout: home
-title: ""
+title: "Teaching"
 permalink: /teaching/
 author_profile: true
 ---
 
 <div class="info-page-shell">
   <section class="info-page-intro">
-    <h2>Teaching</h2>
+    <h1>Teaching</h1>
     <p>
       My teaching and course-service experience is currently centered on graduate coursework at Westlake University,
       including both teaching assistance and course coordination responsibilities.

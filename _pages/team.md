@@ -1,13 +1,13 @@
 ---
 layout: home
-title: ""
+title: "Collaborators & Team"
 permalink: /team/
 author_profile: true
 ---
 
 <div class="info-page-shell">
   <section class="info-page-intro">
-    <h2>Collaborators & Team</h2>
+    <h1>Collaborators & Team</h1>
     <p>
       This page collects the people I am currently learning from, collaborating with, or working alongside.
       It is designed as a compact reference page and can be expanded later with photos and longer bios.

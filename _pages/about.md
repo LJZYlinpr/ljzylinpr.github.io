@@ -8,101 +8,23 @@ redirect_from:
   - /about.html
 ---
 
-<div class="home-shell">
-  <section class="home-hero">
-    <aside class="profile-panel section-card">
-      <img class="profile-panel__avatar" src="/images/linpeiran.jpg" alt="Peiran Lin">
-      <p class="section-kicker">Profile</p>
-      <h2>Peiran Lin</h2>
-      <p class="profile-panel__title">PhD Student in Biology</p>
-      <p class="profile-panel__bio">Mainly focused on AI for life science, virtual cells, spatial multi-omics, and biologically grounded computational modeling.</p>
-      <ul class="profile-panel__meta">
-        <li>Hangzhou, China</li>
-        <li>Westlake University</li>
-        <li><a href="mailto:linpeiran@westlake.edu.cn">linpeiran@westlake.edu.cn</a></li>
-      </ul>
-      <div class="profile-panel__links">
-        <a class="home-button" href="https://scholar.google.com/citations?user=5XTeZSAAAAAJ&hl=zh-CN">Google Scholar</a>
-        <a class="home-button" href="https://github.com/LJZYlinpr">GitHub</a>
-        <a class="home-button" href="https://www.researchgate.net/profile/Peiran-Lin-2?ev=hdr_xprf&_tp=eyJjb250ZXh0Ijp7ImZpcnN0UGFnZSI6ImhvbWUiLCJwYWdlIjoiaG9tZSIsInBvc2l0aW9uIjoiZ2xvYmFsSGVhZGVyIn19">ResearchGate</a>
-      </div>
-    </aside>
+<div class="home">
+  <aside class="profile">
+    <img class="profile__photo" src="/images/linpeiran.jpg" alt="Peiran Lin" width="374" height="500">
+    <h1 class="profile__name">{{ site.author.name }}</h1>
+    <p class="profile__role">PhD Student in Biology</p>
+    <p class="profile__affiliation">{{ site.author.employer }}<br>{{ site.author.location }}</p>
+    <p class="profile__tagline">Understanding life. One cell at a time.</p>
+    <ul class="profile__links">
+      <li><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></li>
+      <li><a href="{{ site.author.googlescholar }}">Google Scholar</a></li>
+      <li><a href="https://github.com/{{ site.author.github }}">GitHub</a></li>
+      <li><a href="{{ site.author.researchgate }}">ResearchGate</a></li>
+    </ul>
+  </aside>
 
-    <div class="hero-copy section-card">
-      <p class="hero-eyebrow"><span class="status-dot"></span> BIOLOGY × COMPUTATION</p>
-      <h1>Understanding life.<br><em>One cell at a time.</em></h1>
-      <p class="hero-lead">
-        I am a PhD student in Biology at Westlake University. My research sits at the intersection of computational biology,
-        virtual-cell modeling, gene regulatory networks, and spatial multi-omics, with the goal of building interpretable AI systems for biological discovery.
-      </p>
-      <div class="hero-labs">
-        <a class="hero-lab" href="https://aicb.lab.westlake.edu.cn/index.htm">Artificial Intelligence & Computational Biology Lab</a>
-        <a class="hero-lab" href="https://lifesciences.westlake.edu.cn/labs/hongtao-yu/cell-biology-laboratory/lab-home/">Cell Biology Laboratory</a>
-      </div>
-      <div class="hero-actions">
-        <a class="home-button home-button--primary" href="/publications/">Explore my research <span aria-hidden="true">↗</span></a>
-        <a class="home-button" href="mailto:linpeiran@westlake.edu.cn">Let's connect <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-
-    <aside class="hero-rail">
-      <div class="hero-panel__card section-card">
-        <p class="hero-panel__label">Current Snapshot</p>
-        <ul class="snapshot-list">
-          <li><strong>Program</strong><span>PhD in Biology</span></li>
-          <li><strong>Institution</strong><span>Westlake University, Hangzhou</span></li>
-          <li><strong>Direction</strong><span>AI for life science, virtual cells, and cellular systems modeling</span></li>
-          <li><strong>Background</strong><span>Life Sciences + Computer Science and Technology, Shandong University</span></li>
-        </ul>
-      </div>
-
-      <div class="hero-panel__card section-card">
-        <p class="hero-panel__label">Latest Updates</p>
-        <div class="mini-news-list">
-          <article class="mini-news-item">
-            <span>2026.05.03</span>
-            <p>Contributed to a Westlake project submitted to <em>Nature Neuroscience</em>.</p>
-          </article>
-          <article class="mini-news-item">
-            <span>2025.11.15</span>
-            <p>Joined the Cell Biology Laboratory at Westlake University.</p>
-          </article>
-          <article class="mini-news-item">
-            <span>2025.09.25</span>
-            <p>Joined the External Relations Group of the Institute for Future Humans.</p>
-          </article>
-          <article class="mini-news-item">
-            <span>2025.08.22</span>
-            <p>Officially began my PhD journey at Westlake University.</p>
-          </article>
-        </div>
-      </div>
-
-    </aside>
-  </section>
-
-  <section class="home-metrics">
-    <div class="metric-card">
-      <span class="metric-card__value">6 + 4</span>
-      <span class="metric-card__label">Six published papers and four submitted or ongoing works in progress</span>
-    </div>
-    <div class="metric-card">
-      <span class="metric-card__value">2</span>
-      <span class="metric-card__label">Undergraduate majors in Life Sciences and Computer Science & Technology</span>
-    </div>
-    <div class="metric-card">
-      <span class="metric-card__value">GRN</span>
-      <span class="metric-card__label">Interested in virtual cells, gene regulation, and interpretable biological AI</span>
-    </div>
-    <div class="metric-card">
-      <span class="metric-card__value">2025</span>
-      <span class="metric-card__label">Started doctoral study at Westlake University after graduating from Shandong University</span>
-    </div>
-  </section>
-
-  <section id="research" class="home-grid home-grid--two">
-    <div class="section-card">
-      <p class="section-kicker">Profile</p>
+  <div class="content">
+    <section class="section" id="about">
       <h2>About</h2>
       <p>
         I am currently studying Biology at Westlake University and working across computational and experimental life-science settings.
@@ -112,95 +34,81 @@ redirect_from:
         Before starting my PhD, I completed dual undergraduate training at Shandong University in Life Sciences and Computer Science and Technology.
         I am especially motivated by problems where AI can help build mechanistic and testable models for living systems.
       </p>
-      <div class="edu-grid">
-        <article class="edu-card">
-          <span class="edu-card__label">Undergraduate</span>
-          <h3>Shandong University</h3>
-          <p>Life Sciences + Computer Science and Technology, building a cross-disciplinary foundation in biology and computation.</p>
-        </article>
-        <article class="edu-card">
-          <span class="edu-card__label">Doctoral Study</span>
-          <h3>Westlake University</h3>
-          <p>PhD student in Biology, focusing on AI for life science, virtual cells, spatial multi-omics, and GRN-related questions.</p>
-        </article>
-      </div>
-    </div>
+      <p class="affiliations">
+        Affiliations:
+        <a href="https://aicb.lab.westlake.edu.cn/index.htm">Artificial Intelligence &amp; Computational Biology Lab</a> &middot;
+        <a href="https://lifesciences.westlake.edu.cn/labs/hongtao-yu/cell-biology-laboratory/lab-home/">Cell Biology Laboratory</a>
+      </p>
+    </section>
 
-    <div class="section-card">
-      <p class="section-kicker">Research</p>
-      <h2>Current Interests</h2>
-      <div class="chip-group">
-        <span class="interest-chip">AI for life science</span>
-        <span class="interest-chip">Virtual cells</span>
-        <span class="interest-chip">Gene regulatory networks</span>
-        <span class="interest-chip">Spatial multi-omics</span>
-        <span class="interest-chip">Cell-state modeling</span>
-        <span class="interest-chip">Computational biology</span>
-      </div>
-      <p class="section-note">
+    <section class="section" id="research">
+      <h2>Research Interests</h2>
+      <ul class="interests">
+        <li>AI for life science</li>
+        <li>Virtual cells</li>
+        <li>Gene regulatory networks</li>
+        <li>Spatial multi-omics</li>
+        <li>Cell-state modeling</li>
+        <li>Computational biology</li>
+      </ul>
+      <p>
         I am interested in turning complex biological measurements into interpretable models that support discovery, perturbation analysis, and hypothesis generation.
       </p>
-    </div>
-  </section>
+    </section>
 
-  <section id="news" class="section-card section-card--wide">
-    <div class="section-head">
-      <div>
-        <p class="section-kicker">Timeline</p>
-        <h2>Recent News</h2>
-      </div>
-    </div>
-    <div class="timeline">
-      <div class="timeline-item">
-        <span class="timeline-item__date">2026.05.03</span>
-        <p>My first Westlake-involved project was submitted to <em>Nature Neuroscience</em>.</p>
-      </div>
-      <div class="timeline-item">
-        <span class="timeline-item__date">2025.11.15</span>
-        <p>Joined the Cell Biology Laboratory at Westlake University.</p>
-      </div>
-      <div class="timeline-item">
-        <span class="timeline-item__date">2025.11</span>
-        <p>Participated in a second visit in Prof. Ziqing Li's group and worked on virtual-cell GRN regulation prediction.</p>
-      </div>
-      <div class="timeline-item">
-        <span class="timeline-item__date">2025.09.25</span>
-        <p>Joined the External Relations Group of the Institute for Future Humans.</p>
-      </div>
-      <div class="timeline-item">
-        <span class="timeline-item__date">2025.09.08</span>
-        <p>Started a lab rotation in Prof. Hongtao Yu's group.</p>
-      </div>
-      <div class="timeline-item">
-        <span class="timeline-item__date">2025.08.22-24</span>
-        <p>Attended The First International Conference on AI & Biotechnology at Harbin Institute of Technology.</p>
-      </div>
-      <div class="timeline-item">
-        <span class="timeline-item__date">2025.08.22</span>
-        <p>Officially began my PhD journey at Westlake University.</p>
-      </div>
-      <div class="timeline-item">
-        <span class="timeline-item__date">2025.07.21-24</span>
-        <p>Participated in QBio 2025: Emergent Orders in Living Systems Across Scales at Peking University.</p>
-      </div>
-      <div class="timeline-item">
-        <span class="timeline-item__date">2025.06.30</span>
-        <p>Graduated from Shandong University.</p>
-      </div>
-      <div class="timeline-item">
-        <span class="timeline-item__date">2025.03</span>
-        <p>Joined the Artificial Intelligence & Computational Biology Lab at Westlake University as a visiting student.</p>
-      </div>
-      <div class="timeline-item">
-        <span class="timeline-item__date">2024.12.10</span>
-        <p>Received the pre-admission offer from Westlake University.</p>
-      </div>
-      <div class="timeline-item">
-        <span class="timeline-item__date">2023.07.05-09</span>
-        <p>Participated in the 14th National Symposium on Microbial Resources at Shandong University.</p>
-      </div>
-    </div>
-  </section>
+    <section class="section" id="news">
+      <h2>News</h2>
+      <dl class="news">
+        <div><dt>2026.05.03</dt><dd>My first Westlake-involved project was submitted to <em>Nature Neuroscience</em>.</dd></div>
+        <div><dt>2025.11.15</dt><dd>Joined the Cell Biology Laboratory at Westlake University.</dd></div>
+        <div><dt>2025.11</dt><dd>Participated in a second visit in Prof. Ziqing Li's group and worked on virtual-cell GRN regulation prediction.</dd></div>
+        <div><dt>2025.09.25</dt><dd>Joined the External Relations Group of the Institute for Future Humans.</dd></div>
+        <div><dt>2025.09.08</dt><dd>Started a lab rotation in Prof. Hongtao Yu's group.</dd></div>
+        <div><dt>2025.08.22-24</dt><dd>Attended The First International Conference on AI &amp; Biotechnology at Harbin Institute of Technology.</dd></div>
+        <div><dt>2025.08.22</dt><dd>Officially began my PhD journey at Westlake University.</dd></div>
+        <div><dt>2025.07.21-24</dt><dd>Participated in QBio 2025: Emergent Orders in Living Systems Across Scales at Peking University.</dd></div>
+        <div><dt>2025.06.30</dt><dd>Graduated from Shandong University.</dd></div>
+        <div><dt>2025.03</dt><dd>Joined the Artificial Intelligence &amp; Computational Biology Lab at Westlake University as a visiting student.</dd></div>
+        <div><dt>2024.12.10</dt><dd>Received the pre-admission offer from Westlake University.</dd></div>
+        <div><dt>2023.07.05-09</dt><dd>Participated in the 14th National Symposium on Microbial Resources at Shandong University.</dd></div>
+      </dl>
+    </section>
 
-  {% include visitors.html %}
+    <section class="section" id="publications">
+      <h2>Selected Publications</h2>
+      <ol class="pubs">
+        <li>
+          <a class="pub-title" href="https://doi.org/10.1007/s10482-025-02120-w">Zhengella sedimenti sp. nov. and Phycobacter sedimenti sp. nov., two novel bacteria isolated from coastal sediment with genomic and metabolic analysis</a>
+          <p class="pub-meta"><em>Antonie van Leeuwenhoek</em> &middot; 2025 &middot; Independent first author</p>
+        </li>
+        <li>
+          <a class="pub-title" href="https://doi.org/10.1016/j.ailsci.2026.100170">EmbryoTempoFormer: clip-based developmental tempo inference from zebrafish brightfield time-lapse microscopy</a>
+          <p class="pub-meta"><em>Artificial Intelligence in the Life Sciences</em> &middot; 2026 &middot; Second author</p>
+        </li>
+        <li>
+          <a class="pub-title" href="https://doi.org/10.1117/12.3013169">Building a Virtual Psychological Counselor by Integrating EEG Emotion Detection with Large-Scale NLP Models</a>
+          <p class="pub-meta"><em>ICBioMed 2023</em> &middot; 2024 &middot; Co-first author</p>
+        </li>
+        <li>
+          <a class="pub-title" href="https://doi.org/10.1016/j.envpol.2024.124334">Neurobehavioral toxicity induced by combined exposure of micro or nanoplastics and triphenyltin in marine medaka</a>
+          <p class="pub-meta"><em>Environmental Pollution</em> &middot; 2024 &middot; Co-first author</p>
+        </li>
+      </ol>
+      <p class="more"><a href="/publications/">All publications &rsaquo;</a></p>
+    </section>
+
+    <section class="section" id="education">
+      <h2>Education</h2>
+      <dl class="entries">
+        <div>
+          <dt>2025 &ndash; Present</dt>
+          <dd><h3>Westlake University</h3><p>Ph.D. student in Biology. Hangzhou, China.</p></dd>
+        </div>
+        <div>
+          <dt>Graduated 2025</dt>
+          <dd><h3>Shandong University</h3><p>Life Sciences and Computer Science &amp; Technology. Jinan, China.</p></dd>
+        </div>
+      </dl>
+    </section>
+  </div>
 </div>

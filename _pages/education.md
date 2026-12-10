@@ -1,13 +1,13 @@
 ---
 layout: home
-title: ""
+title: "Education"
 permalink: /education/
 author_profile: true
 ---
 
 <div class="info-page-shell">
   <section class="info-page-intro">
-    <h2>Education</h2>
+    <h1>Education</h1>
     <p>
       My academic path combines biological training with computational thinking, moving from dual-major undergraduate study
       at Shandong University to doctoral research in Biology at Westlake University.

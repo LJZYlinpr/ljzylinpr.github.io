@@ -4,21 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% include seo.html %}
-  <meta name="theme-color" content="#f7f8f2">
+  <meta name="theme-color" content="#fcfbf8">
   <link rel="icon" href="{{ '/images/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preload" href="{{ '/assets/fonts/source-serif-4-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/home-modern.css' | relative_url }}">
-  <script src="{{ '/assets/js/visitors.js' | relative_url }}" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="wordmark" href="{{ '/' | relative_url }}"><span class="monogram">pl.</span> Peiran Lin</a>
-    <nav aria-label="Main navigation">
-      {% for link in site.data.navigation.main %}<a href="{{ link.url | relative_url }}"{% if link.url == page.url %} aria-current="page"{% endif %}>{{ link.title }}</a>{% endfor %}
-    </nav>
-    <a class="header-contact" href="mailto:linpeiran@westlake.edu.cn">Get in touch ↗</a>
+    <div class="wrap site-header__inner">
+      <a class="site-title" href="{{ '/' | relative_url }}">{{ site.name }}</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        {% for link in site.data.navigation.main %}<a href="{{ link.url | relative_url }}"{% if link.url == page.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
+        {% endfor %}
+      </nav>
+    </div>
   </header>
-  <main id="main">{{ content }}</main>
-  <footer class="modern-footer"><a class="wordmark" href="{{ '/' | relative_url }}">pl.</a><p>Curiosity across disciplines. Discovery across scales.</p><span>© {{ site.time | date: '%Y' }} Peiran Lin · Hangzhou, China</span></footer>
+  <main id="main" class="wrap">{{ content }}</main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; {{ site.time | date: '%Y' }} {{ site.name }} &middot; {{ site.author.employer }}, {{ site.author.location }}</p>
+      <p><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></p>
+    </div>
+  </footer>
 </body>
 </html>
