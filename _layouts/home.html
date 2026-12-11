@@ -4,28 +4,51 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% include seo.html %}
-  <meta name="theme-color" content="#fcfbf8">
+  <meta name="theme-color" content="#fbfaf6">
   <link rel="icon" href="{{ '/images/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="preload" href="{{ '/assets/fonts/source-serif-4-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/home-modern.css' | relative_url }}">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var theme = null;
+      try {
+        var q = /[?&]theme=(dark|light)/.exec(window.location.search);
+        if (q) theme = q[1];
+        if (!theme) {
+          var saved = localStorage.getItem('gtp-theme');
+          if (saved === 'dark' || saved === 'light') theme = saved;
+        }
+      } catch (e) {}
+      if (!theme) theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.dataset.theme = theme;
+      root.classList.add('js');
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap site-header__inner">
-      <a class="site-title" href="{{ '/' | relative_url }}">{{ site.name }}</a>
+      <a class="site-title" href="{{ '/' | relative_url }}"><span class="site-title__mark" aria-hidden="true"></span>{{ site.name }}</a>
       <nav class="site-nav" aria-label="Main navigation">
         {% for link in site.data.navigation.main %}<a href="{{ link.url | relative_url }}"{% if link.url == page.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
         {% endfor %}
       </nav>
+      <button class="theme-toggle" type="button" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false">
+        <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+        <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg>
+      </button>
     </div>
   </header>
-  <main id="main" class="wrap">{{ content }}</main>
+  {% assign page_key = page.url | split: '/' | slice: 1 | first %}
+  <main id="main" class="wrap page-{{ page_key | default: 'home' }}">{{ content }}</main>
   <footer class="site-footer">
-    <div class="wrap">
+    <div class="wrap site-footer__inner">
       <p>&copy; {{ site.time | date: '%Y' }} {{ site.name }} &middot; {{ site.author.employer }}, {{ site.author.location }}</p>
-      <p><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></p>
+      <p><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a> &middot; <a href="#main">Back to top &uarr;</a></p>
     </div>
   </footer>
+  <script src="{{ '/assets/js/academic.js' | relative_url }}" defer></script>
 </body>
 </html>
