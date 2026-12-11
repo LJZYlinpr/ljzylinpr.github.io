@@ -9,33 +9,39 @@ redirect_from:
 ---
 
 <section class="hero">
-  <canvas class="hero__net" id="heroNet" aria-hidden="true"></canvas>
-  <div class="hero__text">
-    <img class="hero__avatar" src="/images/linpeiran.jpg" alt="Peiran Lin" width="104" height="104">
-    <p class="kicker">PhD Student in Biology &middot; Westlake University</p>
+  <aside class="profile">
+    <img class="profile__avatar" src="/images/linpeiran.jpg" alt="Peiran Lin" width="176" height="176">
+    <h2 class="profile__name">Peiran Lin</h2>
+    <p class="profile__role">PhD Student in Biology</p>
+    <ul class="profile__affil">
+      <li><a href="https://aicb.lab.westlake.edu.cn/index.htm">Artificial Intelligence &amp; Computational Biology Lab</a></li>
+      <li><a href="https://lifesciences.westlake.edu.cn/labs/hongtao-yu/cell-biology-laboratory/lab-home/">Cell Biology Laboratory</a></li>
+      <li><a href="https://en.westlake.edu.cn/">Westlake University</a></li>
+    </ul>
+    <p class="profile__loc">Hangzhou, China</p>
+    <h3 class="profile__label">Research Themes</h3>
+    <p class="profile__themes">Virtual cell modeling, Spatial omics, LLM-driven automated research</p>
+    <p class="profile__links">
+      <a href="{{ site.author.googlescholar }}">Google Scholar</a><span aria-hidden="true">|</span><a href="https://github.com/{{ site.author.github }}">GitHub</a><span aria-hidden="true">|</span><a href="mailto:{{ site.author.email }}">Email</a>
+    </p>
+  </aside>
+  <div class="intro">
     <h1 class="hero__title">I build <b>interpretable AI</b> for biology, to understand life <b>one cell at a time</b>.</h1>
-    <p class="hero__lead">
-      Working across virtual-cell modeling, gene regulatory networks, and spatial multi-omics,
-      with the goal of turning complex biological measurements into models we can read.
-    </p>
-    <p class="hero__links">
-      <a class="arrow-link" href="/research/">Research <span aria-hidden="true">&rarr;</span></a>
-      <a class="quiet" href="mailto:{{ site.author.email }}">Email</a>
-      <a class="quiet" href="{{ site.author.googlescholar }}">Google Scholar</a>
-      <a class="quiet" href="https://github.com/{{ site.author.github }}">GitHub</a>
-    </p>
+    <div class="prose">
+      <p>
+        I am currently pursuing a PhD in Biology at Westlake University, with research spanning three interconnected directions:
+        <b>computational modeling of virtual cells</b>, <b>method development for spatial omics</b>, and <b>LLM-driven automated scientific research</b>.
+        My work focuses on integrating artificial intelligence, computational methods, and biological knowledge to understand cellular states,
+        reconstruct spatial organization, and accelerate scientific discovery.
+      </p>
+      <p>
+        Before starting my PhD, I completed dual undergraduate training at Shandong University in Life Sciences and Computer Science and Technology.
+        I am particularly interested in advancing AI-driven approaches that bridge computational modeling and experimental biology,
+        enabling more mechanistic, predictive, and autonomous scientific discovery.
+      </p>
+    </div>
+    <p class="intro__links"><a class="arrow-link" href="/research/">Research <span aria-hidden="true">&rarr;</span></a></p>
   </div>
-  <pre class="hero__code" id="heroCode" aria-hidden="true"><span class="ln">from Cell import virtual_cell</span>
-<span class="ln">from GRN import regulatory_network</span>
-<span class="ln">from SpatialOmics import tissue</span>
-<span class="ln"></span>
-<span class="ln">cell = virtual_cell.load("human")</span>
-<span class="ln">state = tissue.measure(cell, omics="spatial")</span>
-<span class="ln">network = regulatory_network.infer(state)</span>
-<span class="ln">program = network.perturb("gene_x")</span>
-<span class="ln"></span>
-<span class="ln">if program.keeps_identity():</span>
-<span class="ln">    program.explain()  # interpretable AI for biology</span></pre>
 </section>
 
 <section class="block vcell" id="virtual-cell" data-reveal>
@@ -58,31 +64,6 @@ redirect_from:
   <div class="vcell__foot">
     <button type="button" class="vcell__btn" id="vcellPerturb">Perturb gene_x</button>
     <p class="vcell__note">Schematic illustration, not real data. Select a layer to isolate it.</p>
-  </div>
-</section>
-
-<section class="block" id="about" data-reveal>
-  <header class="block__head">
-    <p class="kicker">About</p>
-    <h2 class="display">Curiosity across disciplines.</h2>
-  </header>
-  <div class="prose">
-    <p>
-      I am currently pursuing a PhD in Biology at Westlake University, with research spanning three interconnected directions:
-      <b>computational modeling of virtual cells</b>, <b>method development for spatial omics</b>, and <b>LLM-driven automated scientific research</b>.
-      My work focuses on integrating artificial intelligence, computational methods, and biological knowledge to understand cellular states,
-      reconstruct spatial organization, and accelerate scientific discovery.
-    </p>
-    <p>
-      Before starting my PhD, I completed dual undergraduate training at Shandong University in Life Sciences and Computer Science and Technology.
-      I am particularly interested in advancing AI-driven approaches that bridge computational modeling and experimental biology,
-      enabling more mechanistic, predictive, and autonomous scientific discovery.
-    </p>
-    <p class="prose__note">
-      Affiliations:
-      <a href="https://aicb.lab.westlake.edu.cn/index.htm">Artificial Intelligence &amp; Computational Biology Lab</a> &middot;
-      <a href="https://lifesciences.westlake.edu.cn/labs/hongtao-yu/cell-biology-laboratory/lab-home/">Cell Biology Laboratory</a>
-    </p>
   </div>
 </section>
 
