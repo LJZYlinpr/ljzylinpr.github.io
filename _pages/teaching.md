@@ -17,6 +17,16 @@ author_profile: true
 
   <section class="info-page-grid">
     <article class="info-card">
+      <span class="info-card__eyebrow">Fall 2026</span>
+      <h3>Introduction to Xi Jinping Thought on Socialism with Chinese Characteristics for a New Era</h3>
+      <p>
+        Second term as Teaching Assistant, again supporting course coordination, classroom communication,
+        and day-to-day teaching logistics.
+      </p>
+      <p class="info-card__meta">Westlake University</p>
+    </article>
+
+    <article class="info-card">
       <span class="info-card__eyebrow">Spring 2026</span>
       <h3>Introduction to Xi Jinping Thought on Socialism with Chinese Characteristics for a New Era</h3>
       <p>

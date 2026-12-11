@@ -20,8 +20,8 @@ author_profile: true
       <span class="info-card__eyebrow">2025 - Present</span>
       <h3>Westlake University</h3>
       <p>
-        Ph.D. student in Biology, focusing on AI for life science, virtual cells, spatial multi-omics,
-        and gene regulatory network related questions.
+        Ph.D. student in Biology at Westlake University, focusing on AI for Life Sciences, virtual cell modeling,
+        spatial omics method development, and LLM-driven automated scientific research.
       </p>
       <p class="info-card__meta">Hangzhou, China</p>
     </article>
@@ -33,7 +33,7 @@ author_profile: true
         Undergraduate training in Life Sciences and Computer Science & Technology,
         building a cross-disciplinary foundation across biology, data analysis, and computational methods.
       </p>
-      <p class="info-card__meta">Jinan, China</p>
+      <p class="info-card__meta">Weihai, China</p>
     </article>
   </section>
 </div>

@@ -60,14 +60,14 @@ redirect_from:
       <p class="paper__links"><a class="chip" href="https://doi.org/10.1117/12.3013169">DOI</a></p>
     </article>
     <article class="paper paper--plain">
-      <p class="paper__status">Under review &middot; Second author</p>
+      <p class="paper__status">Under revision &middot; Co-first author</p>
       <h4 class="paper__title">Region-specific 3D transcriptional dynamics during human fetal brain development</h4>
-      <p class="paper__intro">Target journal: <em>Nature Neuroscience</em>.</p>
+      <p class="paper__intro">Target journal: <em>Vita</em>. I led the computational biology analysis, including 3D spatial transcriptome reconstruction.</p>
     </article>
     <article class="paper paper--plain">
-      <p class="paper__status">Submitted &middot; Co-first second author</p>
+      <p class="paper__status">Under revision &middot; Co-first second author</p>
       <h4 class="paper__title">IRE1alpha Knockout Ameliorates Stress and Enhances Developmental Fidelity of Human Cortical Organoids</h4>
-      <p class="paper__intro">Focused on organoid development and stress-related developmental fidelity.</p>
+      <p class="paper__intro">Focused on organoid development and stress-related developmental fidelity. Under revision at <em>EMBO J</em>.</p>
     </article>
   </div>
 </section>
