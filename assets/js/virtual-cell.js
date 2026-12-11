@@ -2,9 +2,11 @@
   'use strict';
 
   /* Virtual cell: a schematic, animated model on the home page.
-     Layers: ATAC (open chromatin) -> transcriptome (mRNA) -> proteome -> metabolome,
-     with literature knowledge feeding in and an automated analysis loop reading out.
-     The drawing is an illustration, not data. */
+     Inside the cell: ATAC (open chromatin) -> transcriptome (mRNA) -> proteome -> metabolome.
+     Around the cell: a ring of documents (literature knowledge) feeding in, and a marker
+     that circles the cell once per analysis cycle (load, measure, infer, perturb, explain).
+     The drawing is an illustration, not data. It carries no text: the legend under it
+     names the layers, and the legend is what the visitor reads. */
 
   const root = document.documentElement;
   const canvas = document.getElementById('vcellCanvas');
@@ -13,32 +15,21 @@
 
   const ctx = canvas.getContext('2d');
   const TAU = Math.PI * 2;
-  const MONO = '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace';
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const STEPS = [
-    { label: 'load', code: 'cell = virtual_cell.load("human")', note: 'cell loaded' },
-    { label: 'measure', code: 'state = tissue.measure(cell, omics="spatial")', note: 'omics measured' },
-    { label: 'infer', code: 'network = regulatory_network.infer(state)', note: 'network inferred' },
-    { label: 'perturb', code: 'program = network.perturb("gene_x")', note: 'gene_x perturbed' },
-    { label: 'explain', code: 'program.explain()  # interpretable AI for biology', note: 'identity kept' }
-  ];
+  const STEPS = 5;
   const STEP_TIME = 2.4;
   const LAYERS = ['atac', 'rna', 'protein', 'metabolite', 'literature', 'analysis'];
+  const CAPTION = 'Chromatin accessibility, transcripts, proteins and metabolites, read together with what the literature knows and an analysis loop that perturbs and explains.';
   const CAPTIONS = {
-    atac: ['01 ATAC', 'chromatin accessibility'],
-    rna: ['02 Transcriptome', 'mRNA'],
-    protein: ['03 Proteome', 'proteins'],
-    metabolite: ['04 Metabolome', 'metabolites'],
-    literature: ['05 Literature', 'prior knowledge'],
-    analysis: ['06 Automated analysis', 'load, measure, infer, perturb, explain']
+    atac: '01 ATAC. Where the chromatin is open, and which genes can be transcribed.',
+    rna: '02 Transcriptome. The mRNA that the open chromatin produces.',
+    protein: '03 Proteome. The proteins translated from those transcripts.',
+    metabolite: '04 Metabolome. The small molecules that those proteins act on.',
+    literature: '05 Literature. What published work already knows, feeding into the model.',
+    analysis: '06 Automated analysis. A loop that loads the cell, measures it, infers the network, perturbs a gene and explains the result.'
   };
-  const TAGS = {
-    wide: ['EmbryoTempoFormer', '3D fetal brain', 'Virtual counselor', 'Zhengella', 'Eco-corona'],
-    mid: ['EmbryoTempo', '3D brain', 'Counselor', 'Zhengella', 'Eco-corona']
-  };
-  const TITLES = { wide: ['LITERATURE KNOWLEDGE', 'AUTOMATED ANALYSIS'], mid: ['LITERATURE', 'ANALYSIS'] };
-  const CITES = [[0, 1], [1, 2], [0, 2], [2, 3], [3, 4], [1, 3]];
+  const HALO = 10;
   const PATH_ANGLES = [0.3, 0.58, 0.86, 1.14, 1.42, 1.7];
 
   /* ---------- helpers ---------- */
@@ -54,13 +45,6 @@
     const n = parseInt(full, 16);
     return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
   };
-  const cubic = (p0, p1, p2, p3, u) => {
-    const v = 1 - u;
-    return [
-      v * v * v * p0[0] + 3 * v * v * u * p1[0] + 3 * v * u * u * p2[0] + u * u * u * p3[0],
-      v * v * v * p0[1] + 3 * v * v * u * p1[1] + 3 * v * u * u * p2[1] + u * u * u * p3[1]
-    ];
-  };
 
   /* ---------- colours (follow the page theme) ---------- */
   let C = null;
@@ -75,7 +59,7 @@
   const col = (name, a) => { const c = C.rgb[name]; return `rgba(${c[0]},${c[1]},${c[2]},${clamp(a, 0, 1)})`; };
 
   /* ---------- state ---------- */
-  let L = null, scale = 1, dpr = 1, fontPx = 10.5;
+  let L = null, scale = 1, dpr = 1;
   let time = 20, stage = 1, stageT = STEP_TIME * 0.45;
   let perturb = 0, pulse = 0, hover = null, locked = null, focus = null;
   let intro = calm ? 1 : 0, started = calm;
@@ -101,63 +85,22 @@
     { locus: 0, ha: -2.75, w: 0.33, ph: 0.4, u: 0, bound: 0, x: 0, y: 0 },
     { locus: 4, ha: 2.75, w: 0.27, ph: 2.6, u: 0, bound: 0, x: 0, y: 0 }
   ];
-  let cards = [], stations = [], readout = null, loopPts = [], loopLen = [], pathNodes = [];
+  let pathNodes = [];
 
   /* ---------- geometry ---------- */
-  const buildGeometry = () => {
-    pathNodes = PATH_ANGLES.map(th => ({ th, x: L.cx + Math.cos(th) * L.R * 0.8, y: L.cy + Math.sin(th) * L.R * 0.8 }));
-    cards = []; stations = []; loopPts = []; loopLen = []; readout = null;
-    if (L.mode === 'narrow') return;
-    const wide = L.mode === 'wide';
-    const xs = wide ? [0, 34, -22, 30, -6] : [0, 14, -8, 12, 0];
-    const y0 = wide ? 98 : 104;
-    cards = xs.map((dx, i) => {
-      const c = { cx: L.litX + dx, cy: y0 + i * L.gap, w: L.cardW, h: L.cardH };
-      c.x = c.cx - c.w / 2; c.y = c.cy - c.h / 2;
-      return c;
-    });
-    stations = STEPS.map((s, i) => ({ x: L.anX, y: (wide ? 106 : 112) + i * 76 }));
-    readout = { x: L.anX - 142, y: stations[4].y + 22, w: 150, h: 36 };
-    const a0 = [readout.x + readout.w / 2, readout.y + readout.h + 2], b = cards[4], yb = L.H - 34;
-    const seg = (p0, p1, p2, p3, n) => {
-      for (let i = 1; i <= n; i += 1) loopPts.push(cubic(p0, p1, p2, p3, i / n));
-    };
-    loopPts.push(a0);
-    seg(a0, [a0[0], yb - 22], [a0[0] - 26, yb], [a0[0] - 80, yb], 14);
-    seg([a0[0] - 80, yb], [a0[0] - 190, yb], [b.cx + 120, yb], [b.cx + 40, yb], 16);
-    seg([b.cx + 40, yb], [b.cx + 4, yb], [b.cx, yb - 24], [b.cx, b.cy + b.h / 2 + 6], 12);
-    for (let i = 1; i < loopPts.length; i += 1) {
-      loopLen.push(Math.hypot(loopPts[i][0] - loopPts[i - 1][0], loopPts[i][1] - loopPts[i - 1][1]));
-    }
-  };
-
-  const alongLoop = u => {
-    let s = clamp(u, 0, 1) * loopLen.reduce((p, q) => p + q, 0);
-    for (let i = 0; i < loopLen.length; i += 1) {
-      if (s <= loopLen[i] || i === loopLen.length - 1) {
-        const k = loopLen[i] ? clamp(s / loopLen[i], 0, 1) : 0;
-        return [lerp(loopPts[i][0], loopPts[i + 1][0], k), lerp(loopPts[i][1], loopPts[i + 1][1], k)];
-      }
-      s -= loopLen[i];
-    }
-    return loopPts[loopPts.length - 1];
-  };
-
   const fit = () => {
     const cw = canvas.parentElement.clientWidth;
     if (!cw) return;
-    if (cw >= 900) L = { mode: 'wide', W: 1040, H: 560, cx: 520, cy: 274, R: 212, nx: 512, ny: 268, nR: 96, litX: 110, anX: 930, cardW: 124, cardH: 52, gap: 78 };
-    else if (cw >= 560) L = { mode: 'mid', W: 820, H: 580, cx: 410, cy: 284, R: 212, nx: 402, ny: 278, nR: 96, litX: 68, anX: 722, cardW: 92, cardH: 44, gap: 78 };
-    else L = { mode: 'narrow', W: 600, H: 600, cx: 300, cy: 300, R: 228, nx: 294, ny: 294, nR: 100 };
+    const W = cw >= 700 ? 880 : clamp(880 - (700 - cw) * 0.5, 620, 880);
+    L = { W, H: 620, cx: W / 2, cy: 310, R: 212, nR: 94, halo: 58, orbit: 24, nx: W / 2 - 6, ny: 306 };
     scale = cw / L.W;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    fontPx = clamp(10.5 / scale, 10.5, 15);
     const ch = Math.round(L.H * scale);
     canvas.style.height = ch + 'px';
     canvas.width = Math.round(cw * dpr);
     canvas.height = Math.round(ch * dpr);
     ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
-    buildGeometry();
+    pathNodes = PATH_ANGLES.map(th => ({ th, x: L.cx + Math.cos(th) * L.R * 0.8, y: L.cy + Math.sin(th) * L.R * 0.8 }));
     update(0);
     draw();
   };
@@ -169,6 +112,7 @@
   const update = dt => {
     time += dt;
     stageT += dt;
+    if (stageT >= STEP_TIME) { stageT -= STEP_TIME; setStage((stage + 1) % STEPS); }
     if (started && intro < 1) intro = Math.min(1, intro + dt / 2.6);
     const ease = u => 1 - Math.pow(1 - clamp(u, 0, 1), 3);
     I.cell = ease(intro / 0.6);
@@ -176,7 +120,6 @@
     I.cols = ease((intro - 0.45) / 0.55);
     parX += (parTX - parX) * Math.min(1, dt * 5);
     parY += (parTY - parY) * Math.min(1, dt * 5);
-    if (stageT >= STEP_TIME) { stageT -= STEP_TIME; setStage((stage + 1) % STEPS.length); }
     perturb = Math.max(0, perturb - dt * 0.15);
     pulse = Math.max(0, pulse - dt * 1.3);
     LAYERS.forEach(k => { alpha[k] += ((focus && focus !== k ? 0.14 : 1) - alpha[k]) * Math.min(1, dt * 9); });
@@ -210,9 +153,6 @@
 
   const setStage = i => {
     stage = i;
-    const no = document.getElementById('vcellStep'), code = document.getElementById('vcellCode');
-    if (no) no.textContent = '0' + (i + 1);
-    if (code) code.textContent = STEPS[i].code;
     if (i === 3) { perturb = Math.max(perturb, 0.85); pulse = 1; ripples.push({ age: 0 }); }
   };
 
@@ -247,28 +187,7 @@
     }
     ctx.closePath();
   };
-  const label = (text, x, y, size, color, align, weight) => {
-    ctx.font = `${weight || 500} ${size}px ${MONO}`;
-    ctx.textAlign = align || 'left';
-    ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = color;
-    ctx.fillText(text, x, y);
-  };
   const dot = (x, y, r, color) => { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = color; ctx.fill(); };
-  const flow = (from, to, bend, a, on, toward) => {
-    const p0 = Array.isArray(from) ? from : [from.x, from.y], p3 = Array.isArray(to) ? to : [to.x, to.y];
-    const p1 = [lerp(p0[0], p3[0], 0.35), p0[1] + bend], p2 = [lerp(p0[0], p3[0], 0.65), p3[1] - bend];
-    ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.bezierCurveTo(p1[0], p1[1], p2[0], p2[1], p3[0], p3[1]);
-    ctx.lineWidth = on ? 1.5 : 1.1;
-    ctx.strokeStyle = col('accent', (on ? 0.7 : 0.24) * a);
-    ctx.stroke();
-    if (!on) return;
-    for (let k = 0; k < 2; k += 1) {
-      const u = (time * 0.3 + k * 0.5) % 1, w = toward < 0 ? 1 - u : u;
-      const q = cubic(p0, p1, p2, p3, w);
-      dot(q[0], q[1], 2.6, col('accent', 0.95 * a * Math.min(1, w * 5, (1 - w) * 5)));
-    }
-  };
   const proteinShape = (x, y, s, ph, a, hot) => {
     blobPath(x, y, s, time * 0.5 + ph, ph, 0.17, 14);
     ctx.fillStyle = hot ? col('accent', 0.24 * a) : col('bg', 0.94 * a);
@@ -278,14 +197,8 @@
     ctx.stroke();
     if (!hot) dot(x + s * 0.2, y - s * 0.1, s * 0.24, col('accent', 0.85 * a));
   };
-  const card = (x, y, w, h, a, lit) => {
-    roundRect(x, y, w, h, 4);
-    ctx.fillStyle = col('bg', 0.97); ctx.fill();
-    ctx.lineWidth = 1; ctx.strokeStyle = lit > 0 ? col('accent', (0.5 + 0.5 * lit) * a) : col('ink-3', 0.5 * a); ctx.stroke();
-    ctx.fillStyle = col('accent', 0.9 * a); ctx.fillRect(x + 8, y + 9, 3, h - 18);
-  };
 
-  /* ---------- layers ---------- */
+  /* ---------- inside the cell ---------- */
   const drawCell = base => {
     const g = ctx.createRadialGradient(L.cx, L.cy, L.nR * 0.4, L.cx, L.cy, L.R * 1.06);
     g.addColorStop(0, col('accent', (C.dark ? 0.16 : 0.11) * base));
@@ -310,10 +223,10 @@
   const drawChromatin = k => {
     const a = alpha.atac * k;
     ctx.lineWidth = 0.9; ctx.strokeStyle = col('ink-3', 0.34 * a);
-    [[0.76, 2.2, 0.05], [0.44, 5.4, 0.1]].forEach(([k, s, amp], i) => {
+    [[0.76, 2.2, 0.05], [0.44, 5.4, 0.1]].forEach(([r, s, amp], i) => {
       ctx.save();
       ctx.translate(L.nx, L.ny); ctx.rotate(time * 0.03 * (i % 2 ? -1 : 1) + i); ctx.translate(-L.nx, -L.ny);
-      blobPath(L.nx, L.ny, L.nR * k, time * 0.5, s, amp, 48);
+      blobPath(L.nx, L.ny, L.nR * r, time * 0.5, s, amp, 48);
       ctx.stroke();
       ctx.restore();
     });
@@ -325,9 +238,9 @@
       const rb = L.nR + 12;
       ctx.beginPath(); ctx.arc(L.nx, L.ny, rb, th - 0.24, th + 0.24);
       ctx.lineWidth = 1; ctx.strokeStyle = col('accent', 0.4 * a); ctx.stroke();
-      for (let k = 0; k < 9; k += 1) {
-        const u = (k - 4) / 4, shape = Math.exp(-u * u * 2.4);
-        const jitter = 0.75 + 0.25 * Math.sin(time * 2.1 + k * 1.7 + l.p);
+      for (let i = 0; i < 9; i += 1) {
+        const u = (i - 4) / 4, shape = Math.exp(-u * u * 2.4);
+        const jitter = 0.75 + 0.25 * Math.sin(time * 2.1 + i * 1.7 + l.p);
         const h = 3 + 19 * o * shape * jitter, ang = th + u * 0.22;
         ctx.beginPath();
         ctx.moveTo(L.nx + Math.cos(ang) * rb, L.ny + Math.sin(ang) * rb);
@@ -341,13 +254,13 @@
 
   const drawNetwork = k => {
     const a = alpha.analysis * k;
-    [[0, 2], [4, 2], [2, 3]].forEach(([i, j], k) => {
+    [[0, 2], [4, 2], [2, 3]].forEach(([i, j], n) => {
       const p = loci[i], q = loci[j];
       const cxp = lerp((p.x + q.x) / 2, L.nx, 0.55), cyp = lerp((p.y + q.y) / 2, L.ny, 0.55);
       ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.quadraticCurveTo(cxp, cyp, q.x, q.y);
       ctx.lineWidth = 1.1; ctx.strokeStyle = col('accent', 0.5 * a);
       ctx.setLineDash([3, 5]); ctx.lineDashOffset = -time * 10; ctx.stroke(); ctx.setLineDash([]);
-      const u = (time * 0.35 + k * 0.37) % 1, v = 1 - u;
+      const u = (time * 0.35 + n * 0.37) % 1, v = 1 - u;
       dot(v * v * p.x + 2 * v * u * cxp + u * u * q.x, v * v * p.y + 2 * v * u * cyp + u * u * q.y, 2, col('accent', 0.95 * a));
     });
   };
@@ -358,17 +271,17 @@
     loci.forEach((l, li) => {
       const tx = L.cx + Math.cos(l.a) * L.R * 0.64, ty = L.cy + Math.sin(l.a) * L.R * 0.64;
       const ang = Math.atan2(ty - l.y, tx - l.x);
-      for (let k = 0; k < 4; k += 1) {
-        const vis = clamp(l.open * 2.6 + 1.4 - k, 0, 1);
+      for (let n = 0; n < 4; n += 1) {
+        const vis = clamp(l.open * 2.6 + 1.4 - n, 0, 1);
         if (vis <= 0.01) continue;
-        const u = (time * 0.085 + k / 4 + li * 0.23) % 1, e = smooth(u);
-        const side = Math.sin(time * 0.9 + k * 2.1 + li) * 6;
+        const u = (time * 0.085 + n / 4 + li * 0.23) % 1, e = smooth(u);
+        const side = Math.sin(time * 0.9 + n * 2.1 + li) * 6;
         const px = lerp(l.x, tx, e) + Math.cos(ang + Math.PI / 2) * side;
         const py = lerp(l.y, ty, e) + Math.sin(ang + Math.PI / 2) * side;
         const fade = Math.min(1, u * 6, (1 - u) * 5) * vis;
         ctx.beginPath();
         for (let s = 0; s <= 10; s += 1) {
-          const v = (s / 10 - 0.5) * 22, w = Math.sin(s * 1.25 + time * 5 + k) * 2.5;
+          const v = (s / 10 - 0.5) * 22, w = Math.sin(s * 1.25 + time * 5 + n) * 2.5;
           const sx = px + Math.cos(ang) * v - Math.sin(ang) * w, sy = py + Math.sin(ang) * v + Math.cos(ang) * w;
           if (s === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
         }
@@ -413,8 +326,8 @@
     for (let i = 0; i < pathNodes.length - 1; i += 1) {
       const p = pathNodes[i], q = pathNodes[i + 1];
       proteinShape((p.x + q.x) / 2, (p.y + q.y) / 2, 4.8, i * 1.9, pa, true);
-      for (let k = 0; k < 2; k += 1) {
-        const u = (time * (0.2 + 0.3 * perturb) + k * 0.5 + i * 0.17) % 1;
+      for (let n = 0; n < 2; n += 1) {
+        const u = (time * (0.2 + 0.3 * perturb) + n * 0.5 + i * 0.17) % 1;
         dot(lerp(p.x, q.x, u), lerp(p.y, q.y, u), 2.5, col('ochre', 0.95 * a * Math.min(1, u * 5, (1 - u) * 5)));
       }
     }
@@ -436,135 +349,6 @@
     dot(vs * vs * last.x + 2 * vs * us * mx + us * us * hx, vs * vs * last.y + 2 * vs * us * my + us * us * hy, 2.2, col('ochre', 0.9 * a));
   };
 
-  // the analysis loop is always running: a marker circles the cell once per cycle
-  const drawOrbit = k => {
-    const a = alpha.analysis * k, ro = L.R * 1.065;
-    const th = -Math.PI / 2 + ((stage + stageT / STEP_TIME) / STEPS.length) * TAU;
-    ctx.beginPath(); ctx.arc(L.cx, L.cy, ro, 0, TAU);
-    ctx.lineWidth = 1; ctx.strokeStyle = col('accent', 0.16 * a); ctx.setLineDash([1, 9]); ctx.stroke(); ctx.setLineDash([]);
-    for (let k = 20; k >= 0; k -= 1) {
-      const t2 = th - k * 0.032;
-      dot(L.cx + Math.cos(t2) * ro, L.cy + Math.sin(t2) * ro, 3 - k * 0.1, col('accent', 0.85 * (1 - k / 21) * a));
-    }
-    if (stage !== 1) return;
-    const phi = (stageT / STEP_TIME) * TAU - Math.PI / 2, r1 = L.R - 24;
-    for (let k = 0; k < 16; k += 1) {
-      const t2 = phi - k * 0.045;
-      ctx.beginPath(); ctx.moveTo(L.nx, L.ny); ctx.lineTo(L.nx + Math.cos(t2) * r1, L.ny + Math.sin(t2) * r1);
-      ctx.lineWidth = 2.4; ctx.strokeStyle = col('accent', 0.2 * (1 - k / 16) * a); ctx.stroke();
-    }
-    ctx.beginPath(); ctx.moveTo(L.nx, L.ny); ctx.lineTo(L.nx + Math.cos(phi) * r1, L.ny + Math.sin(phi) * r1);
-    ctx.lineWidth = 1.2; ctx.strokeStyle = col('accent', 0.75 * a); ctx.stroke();
-  };
-
-  const drawLiterature = k => {
-    const a = alpha.literature * k;
-    if (L.mode === 'narrow') {
-      for (let i = 0; i < 9; i += 1) {
-        const th = -Math.PI / 2 + (i / 9) * TAU + 0.2;
-        const x = L.cx + Math.cos(th) * L.R * 1.2, y = L.cy + Math.sin(th) * L.R * 1.2;
-        const mx = L.cx + Math.cos(th) * edge(th), my = L.cy + Math.sin(th) * edge(th);
-        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(mx, my);
-        ctx.lineWidth = 1; ctx.strokeStyle = col('accent', 0.35 * a); ctx.setLineDash([2, 5]); ctx.lineDashOffset = -time * 10; ctx.stroke(); ctx.setLineDash([]);
-        const u = (time * 0.35 + i * 0.37) % 1;
-        dot(lerp(x, mx, u), lerp(y, my, u), 2.2, col('accent', 0.9 * a * Math.min(1, u * 5, (1 - u) * 5)));
-        ctx.save(); ctx.translate(x, y); ctx.rotate(th + Math.PI / 2);
-        roundRect(-9, -11, 18, 22, 2.5);
-        ctx.fillStyle = col('bg', 0.96); ctx.fill();
-        ctx.lineWidth = 1; ctx.strokeStyle = col('ink-3', 0.6 * a); ctx.stroke();
-        ctx.fillStyle = col('accent', 0.9 * a); ctx.fillRect(-6, -7, 2, 14);
-        ctx.lineWidth = 1.4; ctx.lineCap = 'round'; ctx.strokeStyle = col('ink-3', 0.4 * a);
-        ctx.beginPath(); ctx.moveTo(-1, -5); ctx.lineTo(6, -5); ctx.moveTo(-1, 0); ctx.lineTo(4, 0); ctx.moveTo(-1, 5); ctx.lineTo(6, 5); ctx.stroke();
-        ctx.lineCap = 'butt';
-        ctx.restore();
-      }
-      return;
-    }
-    const tags = TAGS[L.mode];
-    if ('letterSpacing' in ctx) ctx.letterSpacing = '1.2px';
-    label(TITLES[L.mode][0], cards[0].x, 48, fontPx, col('ink-3', a), 'left');
-    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
-    CITES.forEach(([i, j]) => {
-      const p = cards[i], q = cards[j];
-      ctx.beginPath(); ctx.moveTo(p.cx, p.cy + p.h / 2); ctx.quadraticCurveTo((p.cx + q.cx) / 2 + 16, (p.cy + q.cy) / 2, q.cx, q.cy - q.h / 2);
-      ctx.lineWidth = 1; ctx.strokeStyle = col('ink-3', 0.34 * a); ctx.stroke();
-    });
-    cards.forEach((c, i) => {
-      const th = Math.PI - Math.asin(clamp((c.cy - L.cy) / L.R, -1, 1) * 0.9), rr = edge(th);
-      const p0 = [c.x + c.w, c.cy], p3 = [L.cx + Math.cos(th) * rr, L.cy + Math.sin(th) * rr];
-      const p1 = [p0[0] + 40, p0[1]], p2 = [p3[0] - 46, p3[1]];
-      ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.bezierCurveTo(p1[0], p1[1], p2[0], p2[1], p3[0], p3[1]);
-      ctx.lineWidth = 1.1; ctx.strokeStyle = col('accent', 0.3 * a); ctx.stroke();
-      for (let k = 0; k < 2; k += 1) {
-        const u = (time * 0.22 + k * 0.5 + i * 0.2) % 1, q = cubic(p0, p1, p2, p3, u);
-        dot(q[0], q[1], 2.4, col('accent', 0.95 * a * Math.min(1, u * 5, (1 - u) * 5)));
-      }
-    });
-    cards.forEach((c, i) => {
-      const lit = stage === 4 && i === 4 ? smooth((stageT / STEP_TIME - 0.85) / 0.15) : 0;
-      card(c.x, c.y, c.w, c.h, a, lit);
-      ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.strokeStyle = col('ink-3', 0.36 * a);
-      ctx.beginPath(); ctx.moveTo(c.x + 19, c.y + 14); ctx.lineTo(c.x + c.w - 16 - (i % 3) * 12, c.y + 14); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(c.x + 19, c.y + 23); ctx.lineTo(c.x + c.w - 34 + (i % 2) * 10, c.y + 23); ctx.stroke();
-      ctx.lineCap = 'butt';
-      label(tags[i], c.x + 19, c.y + c.h - 9, fontPx, col('ink', 0.92 * a), 'left');
-    });
-  };
-
-  const drawAnalysis = k => {
-    const a = alpha.analysis * k;
-    if (L.mode === 'narrow') return;
-    const wide = L.mode === 'wide', gene = loci[2], on = i => i === stage;
-    if ('letterSpacing' in ctx) ctx.letterSpacing = '1.2px';
-    label(TITLES[L.mode][1], stations[0].x - (wide ? 62 : 46), 48, fontPx, col('ink-3', a), 'left');
-    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
-    ctx.beginPath(); ctx.moveTo(stations[0].x, stations[0].y); ctx.lineTo(stations[4].x, stations[4].y);
-    ctx.lineWidth = 1.2; ctx.strokeStyle = col('ink-3', 0.45 * a); ctx.stroke();
-
-    // connections between the pipeline and the cell
-    const th0 = -0.5, m0 = [L.cx + Math.cos(th0) * edge(th0), L.cy + Math.sin(th0) * edge(th0)];
-    const anchors = [
-      [L.nx + L.nR + 2, L.ny - 6],
-      [L.cx + Math.cos(gene.a) * L.R * 0.64, L.cy + Math.sin(gene.a) * L.R * 0.64],
-      [L.cx + Math.cos(0.2) * L.R * 0.72, L.cy + Math.sin(0.2) * L.R * 0.72],
-      [pathNodes[0].x, pathNodes[0].y]
-    ];
-    flow(stations[0], m0, 14, a, on(0), -1);
-    anchors.forEach((p, i) => flow(p, stations[1], 10 + i * 6, a, on(1), 1));
-    flow(stations[2], [L.nx, L.ny], -12, a, on(2), -1);
-    flow(stations[3], [gene.x, gene.y], 14, a, on(3), -1);
-
-    stations.forEach((s, i) => {
-      const active = on(i);
-      if (active) {
-        ctx.beginPath(); ctx.arc(s.x, s.y, 10 + 2.5 * Math.sin(time * 4), 0, TAU);
-        ctx.lineWidth = 1.2; ctx.strokeStyle = col('accent', 0.45 * a); ctx.stroke();
-      }
-      dot(s.x, s.y, active ? 6.5 : 5, active ? col('accent', a) : col('bg', a));
-      ctx.beginPath(); ctx.arc(s.x, s.y, active ? 6.5 : 5, 0, TAU);
-      ctx.lineWidth = 1.3; ctx.strokeStyle = active ? col('accent', a) : col('ink-3', 0.8 * a); ctx.stroke();
-      label(STEPS[i].label, s.x + 18, s.y + 4.5, fontPx + 2, active ? col('ink', a) : col('ink-2', a), 'left', active ? 700 : 600);
-    });
-    if (stage < 4 && stageT > STEP_TIME * 0.7) {
-      const u = (stageT - STEP_TIME * 0.7) / (STEP_TIME * 0.3);
-      dot(stations[stage].x, lerp(stations[stage].y, stations[stage + 1].y, smooth(u)), 2.6, col('accent', 0.9 * a));
-    }
-
-    // what the current step produced
-    const rb = readout;
-    card(rb.x, rb.y, rb.w, rb.h, a, 0);
-    label('> ' + STEPS[stage].note, rb.x + 20, rb.y + rb.h / 2 + fontPx * 0.36, fontPx, col('ink', 0.92 * a), 'left');
-
-    // the loop closes: what the analysis explains becomes new knowledge
-    ctx.beginPath(); ctx.moveTo(loopPts[0][0], loopPts[0][1]);
-    for (let i = 1; i < loopPts.length; i += 1) ctx.lineTo(loopPts[i][0], loopPts[i][1]);
-    ctx.lineWidth = on(4) ? 1.5 : 1.1; ctx.strokeStyle = col('accent', (on(4) ? 0.6 : 0.2) * a); ctx.stroke();
-    if (on(4)) {
-      const q = alongLoop(stageT / STEP_TIME);
-      dot(q[0], q[1], 3, col('accent', 0.95 * a));
-    }
-  };
-
   const drawRipples = k => {
     const g = loci[2], a = alpha.atac * k;
     ripples.forEach(r => {
@@ -578,25 +362,87 @@
     }
   };
 
-  const drawGeneLabel = k => {
-    const g = loci[2], la = -0.68, lr = L.nR + 66;
-    const x = L.nx + Math.cos(la) * lr, y = L.ny + Math.sin(la) * lr;
-    ctx.beginPath();
-    ctx.moveTo(L.nx + Math.cos(g.a) * (L.nR + 38), L.ny + Math.sin(g.a) * (L.nR + 38));
-    ctx.lineTo(x - Math.cos(la) * 24, y - Math.sin(la) * 24);
-    ctx.lineWidth = 1; ctx.strokeStyle = col('ink-3', 0.7 * k); ctx.stroke();
-    ctx.font = `600 ${fontPx + 1.5}px ${MONO}`;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.lineWidth = 5; ctx.strokeStyle = col('bg', 0.9 * k); ctx.strokeText('gene_x', x, y);
-    ctx.fillStyle = col('ink', 0.95 * k); ctx.fillText('gene_x', x, y);
+  /* ---------- around the cell ---------- */
+  // literature knowledge: a slowly turning ring of documents, each feeding the cell
+  const drawHalo = k => {
+    const a = alpha.literature * k, rh = L.R + L.halo, rot = time * 0.02, gap = 0.15;
+    ctx.lineWidth = 1; ctx.strokeStyle = col('ink-3', 0.26 * a); ctx.setLineDash([2, 6]);
+    for (let i = 0; i < HALO; i += 1) {
+      const t0 = rot + (i / HALO) * TAU + gap, t1 = rot + ((i + 1) / HALO) * TAU - gap;
+      ctx.beginPath(); ctx.arc(L.cx, L.cy, rh, t0, t1); ctx.stroke();
+      const u = (time * 0.22 + i * 0.31) % 1, th = lerp(t0, t1, u);
+      dot(L.cx + Math.cos(th) * rh, L.cy + Math.sin(th) * rh, 1.6, col('ink-3', 0.7 * a * Math.min(1, u * 6, (1 - u) * 6)));
+    }
+    ctx.setLineDash([]);
+    for (let i = 0; i < HALO; i += 1) {
+      const born = clamp((k * 1.7 - (i / HALO) * 0.7) * 2.2, 0, 1);
+      if (born <= 0.01) continue;
+      const th = rot + (i / HALO) * TAU;
+      const x = L.cx + Math.cos(th) * rh, y = L.cy + Math.sin(th) * rh;
+      const mr = edge(th), mx = L.cx + Math.cos(th) * mr, my = L.cy + Math.sin(th) * mr;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(mx, my);
+      ctx.lineWidth = 1; ctx.strokeStyle = col('accent', 0.22 * a * born); ctx.stroke();
+      const u = (time * 0.4 + i * 0.37) % 1;
+      dot(lerp(x, mx, u), lerp(y, my, u), 2.3, col('accent', 0.9 * a * born * Math.min(1, u * 5, (1 - u) * 5)));
+      ctx.save();
+      ctx.translate(x, y); ctx.rotate(th + Math.PI / 2); ctx.scale(born, born);
+      roundRect(-7, -9, 14, 18, 2);
+      ctx.fillStyle = col('bg', 0.97); ctx.fill();
+      ctx.lineWidth = 1; ctx.strokeStyle = col('ink-3', 0.65 * a); ctx.stroke();
+      ctx.fillStyle = col('accent', 0.9 * a); ctx.fillRect(-4.4, -6, 1.8, 12);
+      ctx.lineWidth = 1.3; ctx.lineCap = 'round'; ctx.strokeStyle = col('ink-3', 0.45 * a);
+      ctx.beginPath(); ctx.moveTo(-0.6, -4.2); ctx.lineTo(4.2, -4.2); ctx.moveTo(-0.6, 0); ctx.lineTo(2.6, 0); ctx.moveTo(-0.6, 4.2); ctx.lineTo(4.2, 4.2); ctx.stroke();
+      ctx.lineCap = 'butt';
+      ctx.restore();
+    }
   };
 
-  const drawCaption = () => {
-    if (!focus) return;
-    const cap = CAPTIONS[focus];
-    label(cap[0], 0, 16, fontPx + 1, col('accent', 1), 'left', 700);
-    const wName = ctx.measureText(cap[0]).width;
-    label(cap[1], wName + 14, 16, fontPx, col('ink-3', 1), 'left');
+  // automated analysis: a marker circles the cell once per cycle and reads it
+  const stageTarget = i => {
+    if (i === 0) { const th = -0.9; return [L.cx + Math.cos(th) * edge(th), L.cy + Math.sin(th) * edge(th)]; }
+    if (i === 2) return [L.nx, L.ny];
+    if (i === 3) return [loci[2].x, loci[2].y];
+    return [L.cx, L.cy];
+  };
+
+  const drawOrbit = k => {
+    const a = alpha.analysis * k, ro = L.R + L.orbit;
+    const th = -Math.PI / 2 + ((stage + stageT / STEP_TIME) / STEPS) * TAU;
+    ctx.beginPath(); ctx.arc(L.cx, L.cy, ro, 0, TAU);
+    ctx.lineWidth = 1; ctx.strokeStyle = col('accent', 0.22 * a); ctx.setLineDash([1, 9]); ctx.stroke(); ctx.setLineDash([]);
+    for (let i = 0; i < STEPS; i += 1) {
+      const t2 = -Math.PI / 2 + (i / STEPS) * TAU;
+      ctx.beginPath();
+      ctx.moveTo(L.cx + Math.cos(t2) * (ro - 5), L.cy + Math.sin(t2) * (ro - 5));
+      ctx.lineTo(L.cx + Math.cos(t2) * (ro + 5), L.cy + Math.sin(t2) * (ro + 5));
+      ctx.lineWidth = 1.2; ctx.strokeStyle = col('accent', 0.6 * a); ctx.stroke();
+    }
+    const fade = clamp(1 - stageT / 1.3, 0, 1);
+    if (fade > 0.01) {
+      if (stage === 4) {
+        ctx.beginPath(); ctx.arc(L.cx, L.cy, L.R + 8 + (1 - fade) * 30, 0, TAU);
+        ctx.lineWidth = 1.4; ctx.strokeStyle = col('accent', 0.5 * a * fade); ctx.stroke();
+      } else {
+        const target = stageTarget(stage);
+        ctx.beginPath();
+        ctx.moveTo(L.cx + Math.cos(th) * ro, L.cy + Math.sin(th) * ro);
+        ctx.lineTo(target[0], target[1]);
+        ctx.lineWidth = 1.4; ctx.strokeStyle = col('accent', 0.65 * a * fade); ctx.stroke();
+      }
+    }
+    for (let j = 20; j >= 0; j -= 1) {
+      const t2 = th - j * 0.032;
+      dot(L.cx + Math.cos(t2) * ro, L.cy + Math.sin(t2) * ro, 3.2 - j * 0.11, col('accent', 0.85 * (1 - j / 21) * a));
+    }
+    if (stage !== 1) return;
+    const phi = (stageT / STEP_TIME) * TAU - Math.PI / 2, r1 = L.R - 24;
+    for (let j = 0; j < 16; j += 1) {
+      const t2 = phi - j * 0.045;
+      ctx.beginPath(); ctx.moveTo(L.nx, L.ny); ctx.lineTo(L.nx + Math.cos(t2) * r1, L.ny + Math.sin(t2) * r1);
+      ctx.lineWidth = 2.4; ctx.strokeStyle = col('accent', 0.2 * (1 - j / 16) * a); ctx.stroke();
+    }
+    ctx.beginPath(); ctx.moveTo(L.nx, L.ny); ctx.lineTo(L.nx + Math.cos(phi) * r1, L.ny + Math.sin(phi) * r1);
+    ctx.lineWidth = 1.2; ctx.strokeStyle = col('accent', 0.75 * a); ctx.stroke();
   };
 
   const draw = () => {
@@ -604,12 +450,15 @@
     ctx.clearRect(0, 0, L.W, L.H);
     const base = (focus ? 0.4 : 1) * I.cell;
     const s = lerp(0.9, 1, I.cell);
-    drawLiterature(I.cols);
+    ctx.save();
+    ctx.translate(parX * 2, parY * 2);
+    drawHalo(I.cols);
+    ctx.restore();
+    drawOrbit(I.cols);
     ctx.save();
     ctx.translate(L.cx + parX * 3, L.cy + parY * 3); ctx.scale(s, s); ctx.translate(-L.cx, -L.cy);
     drawCell(base);
     ctx.restore();
-    drawOrbit(I.cols);
     ctx.save();
     ctx.translate(parX * 6, parY * 6);
     drawMetabolites(I.inner);
@@ -622,21 +471,15 @@
     drawNetwork(I.inner);
     drawTranscripts(I.inner);
     drawRipples(I.inner);
-    drawGeneLabel(I.inner);
     ctx.restore();
-    drawAnalysis(I.cols);
-    drawCaption();
   };
 
   /* ---------- interaction ---------- */
-  const stepEl = document.getElementById('vcellStep'), codeEl = document.getElementById('vcellCode');
-  const setHud = () => {
-    if (stepEl) stepEl.textContent = '0' + (stage + 1);
-    if (codeEl) codeEl.textContent = STEPS[stage].code;
-  };
   const buttons = Array.from(section.querySelectorAll('.vcell__layer'));
+  const caption = document.getElementById('vcellCaption');
   const syncFocus = () => {
     focus = hover || locked;
+    if (caption) caption.textContent = focus ? CAPTIONS[focus] : CAPTION;
     buttons.forEach(btn => {
       btn.classList.toggle('is-active', btn.dataset.layer === focus);
       btn.setAttribute('aria-pressed', String(btn.dataset.layer === locked));
@@ -654,7 +497,7 @@
 
   const triggerPerturb = () => {
     perturb = 1.25; pulse = 1; ripples.push({ age: 0 });
-    stage = 3; stageT = 0; setHud();
+    stage = 3; stageT = 0;
     if (calm) { update(0); draw(); }
   };
   const perturbBtn = document.getElementById('vcellPerturb');
@@ -677,12 +520,10 @@
 
   /* ---------- run ---------- */
   readColors();
-  setHud();
   fit();
   if ('ResizeObserver' in window) new ResizeObserver(fit).observe(canvas.parentElement);
   else window.addEventListener('resize', fit);
   new MutationObserver(() => { readColors(); if (calm) draw(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (calm) draw(); });
 
   if (calm) {
     draw();

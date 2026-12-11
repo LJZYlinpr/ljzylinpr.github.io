@@ -43,21 +43,21 @@ redirect_from:
     <h2 class="display">A cell you can read.</h2>
   </header>
   <div class="vcell__stage">
-    <canvas id="vcellCanvas" role="img" aria-label="Animated schematic of a virtual cell. Open chromatin in the nucleus releases transcripts into the cytoplasm, where proteins are made and a metabolic pathway runs. Papers on the left feed prior knowledge into the cell, and an analysis pipeline on the right loads, measures, infers, perturbs and explains it."></canvas>
+    <canvas id="vcellCanvas" role="img" aria-label="Animated schematic of a virtual cell. Open chromatin in the nucleus releases transcripts into the cytoplasm, where proteins are made and a metabolic pathway runs. A ring of documents around the cell feeds prior knowledge in, and a marker circling the cell runs the analysis loop, which can perturb a gene."></canvas>
   </div>
-  <ol class="vcell__layers" aria-label="Layers of the model">
-    <li><button type="button" class="vcell__layer" data-layer="atac" aria-pressed="false"><span class="vcell__no">01</span><span class="vcell__name">ATAC</span><span class="vcell__desc">Chromatin accessibility</span></button></li>
-    <li><button type="button" class="vcell__layer" data-layer="rna" aria-pressed="false"><span class="vcell__no">02</span><span class="vcell__name">Transcriptome</span><span class="vcell__desc">mRNA</span></button></li>
-    <li><button type="button" class="vcell__layer" data-layer="protein" aria-pressed="false"><span class="vcell__no">03</span><span class="vcell__name">Proteome</span><span class="vcell__desc">Proteins</span></button></li>
-    <li><button type="button" class="vcell__layer" data-layer="metabolite" aria-pressed="false"><span class="vcell__no">04</span><span class="vcell__name">Metabolome</span><span class="vcell__desc">Metabolites</span></button></li>
-    <li><button type="button" class="vcell__layer" data-layer="literature" aria-pressed="false"><span class="vcell__no">05</span><span class="vcell__name">Literature</span><span class="vcell__desc">Prior knowledge</span></button></li>
-    <li><button type="button" class="vcell__layer" data-layer="analysis" aria-pressed="false"><span class="vcell__no">06</span><span class="vcell__name">Automated analysis</span><span class="vcell__desc">Load &middot; measure &middot; infer &middot; perturb &middot; explain</span></button></li>
-  </ol>
-  <div class="vcell__bar">
-    <p class="vcell__hud" id="vcellHud"><span class="vcell__hud-no" id="vcellStep">01</span><code id="vcellCode">cell = virtual_cell.load("human")</code></p>
+  <ul class="vcell__layers" aria-label="Layers of the model">
+    <li><button type="button" class="vcell__layer" data-layer="atac" aria-pressed="false"><span class="vcell__no">01</span>ATAC</button></li>
+    <li><button type="button" class="vcell__layer" data-layer="rna" aria-pressed="false"><span class="vcell__no">02</span>Transcriptome</button></li>
+    <li><button type="button" class="vcell__layer" data-layer="protein" aria-pressed="false"><span class="vcell__no">03</span>Proteome</button></li>
+    <li><button type="button" class="vcell__layer" data-layer="metabolite" aria-pressed="false"><span class="vcell__no">04</span>Metabolome</button></li>
+    <li><button type="button" class="vcell__layer" data-layer="literature" aria-pressed="false"><span class="vcell__no">05</span>Literature</button></li>
+    <li><button type="button" class="vcell__layer" data-layer="analysis" aria-pressed="false"><span class="vcell__no">06</span>Automated analysis</button></li>
+  </ul>
+  <p class="vcell__caption" id="vcellCaption">Chromatin accessibility, transcripts, proteins and metabolites, read together with what the literature knows and an analysis loop that perturbs and explains.</p>
+  <div class="vcell__foot">
     <button type="button" class="vcell__btn" id="vcellPerturb">Perturb gene_x</button>
+    <p class="vcell__note">Schematic illustration, not real data. Select a layer to isolate it.</p>
   </div>
-  <p class="vcell__note">Schematic illustration, not real data. Select a layer to isolate it.</p>
 </section>
 
 <section class="block" id="about" data-reveal>
