@@ -11,6 +11,9 @@ main:
   - title: "Home"
     url: /
 
+  - title: "Research"
+    url: /research/
+
   - title: "Education"
     url: /education/
 
@@ -19,6 +22,3 @@ main:
 
   - title: "Teaching"
     url: /teaching/
-
-  - title: "Publications"
-    url: /publications/

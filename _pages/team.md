@@ -7,6 +7,7 @@ author_profile: true
 
 <div class="info-page-shell">
   <section class="info-page-intro">
+    <p class="kicker">Collaborators & Team</p>
     <h1>Collaborators & Team</h1>
     <p>
       This page collects the people I am currently learning from, collaborating with, or working alongside.

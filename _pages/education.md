@@ -7,6 +7,7 @@ author_profile: true
 
 <div class="info-page-shell">
   <section class="info-page-intro">
+    <p class="kicker">Education</p>
     <h1>Education</h1>
     <p>
       My academic path combines biological training with computational thinking, moving from dual-major undergraduate study

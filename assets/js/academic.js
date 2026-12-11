@@ -32,6 +32,70 @@
     items.forEach(el => watcher.observe(el));
   }
 
+  /* ---------- headings: words rise in one after another ---------- */
+  const headings = $$('.hero__title, .display');
+  headings.forEach(heading => {
+    const words = [];
+    const walk = node => {
+      Array.from(node.childNodes).forEach(child => {
+        if (child.nodeType === Node.TEXT_NODE) {
+          const frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            const span = document.createElement('span');
+            span.className = 'word';
+            span.textContent = part;
+            frag.appendChild(span);
+            words.push(span);
+          });
+          node.replaceChild(frag, child);
+        } else if (child.nodeType === Node.ELEMENT_NODE) {
+          walk(child);
+        }
+      });
+    };
+    walk(heading);
+    words.forEach((word, i) => word.style.setProperty('--i', i));
+    heading.classList.add('is-split');
+  });
+  if (calm || !('IntersectionObserver' in window)) {
+    headings.forEach(h => h.classList.add('is-in'));
+  } else {
+    const headingWatch = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        headingWatch.unobserve(entry.target);
+      });
+    }, { threshold: 0.15 });
+    headings.forEach(h => headingWatch.observe(h));
+  }
+
+  /* ---------- hero: the research statement typed as code ---------- */
+  const code = $('#heroCode');
+  if (code && !calm) {
+    const lines = $$('.ln', code);
+    const texts = lines.map(line => line.textContent);
+    const caret = document.createElement('span');
+    caret.className = 'caret';
+    lines.forEach(line => { line.textContent = ''; });
+    let row = 0, col = 0;
+    const step = () => {
+      if (row >= lines.length) { caret.remove(); return; }
+      if (col < texts[row].length) {
+        col += 1;
+        lines[row].textContent = texts[row].slice(0, col);
+      } else {
+        row += 1;
+        col = 0;
+      }
+      if (row < lines.length) lines[row].appendChild(caret); else caret.remove();
+      window.setTimeout(step, col === 0 ? 150 : 12);
+    };
+    window.setTimeout(step, 500);
+  }
+
   /* ---------- hero: slow gene-regulatory-network drift ---------- */
   const canvas = $('#heroNet');
   const hero = $('.hero');
@@ -42,12 +106,12 @@
     const nodes = [];
     const edges = [];
     let w = 0, h = 0, orbit = 0, tick = 0, visible = true;
-    let colors = { node: '#0f6b63', edge: '#1a1f1e' };
+    let colors = { node: '#0e7c76', edge: '#0d2a2c' };
 
     const seed = () => {
       nodes.length = 0;
       edges.length = 0;
-      const count = w < 700 ? 70 : 170;
+      const count = w < 700 ? 70 : 180;
       for (let i = 0; i < count; i += 1) {
         const ring = i < count * 0.2 ? 0 : i < count * 0.58 ? 1 : 2;
         nodes.push({
@@ -99,7 +163,7 @@
 
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
-      const cx = w < 900 ? w * 0.5 : w * 0.72, cy = h * 0.5, turn = tick * 0.00012;
+      const cx = w < 980 ? w * 0.5 : w * 0.72, cy = h * 0.5, turn = tick * 0.00012;
       for (const n of nodes) {
         n.angle += n.speed;
         const theta = n.angle + turn * (n.ring === 0 ? 1.45 : n.ring === 1 ? 1 : 0.72);
@@ -114,7 +178,7 @@
         const dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy);
         if (dist > orbit * 0.42) continue;
         const shimmer = (Math.sin(tick * 0.002 + e.phase) + 1) * 0.5;
-        ctx.globalAlpha = e.bright ? 0.16 + shimmer * 0.12 : 0.05 + shimmer * 0.05;
+        ctx.globalAlpha = e.bright ? 0.2 + shimmer * 0.14 : 0.06 + shimmer * 0.06;
         ctx.strokeStyle = e.bright ? colors.node : colors.edge;
         ctx.setLineDash(e.bright ? [5, 8] : [2, 8]);
         ctx.lineDashOffset = -tick * 0.03;
@@ -128,7 +192,7 @@
       nodes.forEach((n, i) => {
         const pulse = (Math.sin(tick * 0.003 + n.phase) + 1) * 0.5;
         const hot = i % 17 === 0 || n.ring === 0;
-        ctx.globalAlpha = hot ? 0.5 + pulse * 0.2 : 0.2 + pulse * 0.12;
+        ctx.globalAlpha = hot ? 0.55 + pulse * 0.2 : 0.2 + pulse * 0.12;
         ctx.fillStyle = hot ? colors.node : colors.edge;
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.size + pulse * 0.5, 0, TAU);
@@ -155,7 +219,7 @@
   }
 
   /* ---------- figure lightbox ---------- */
-  const figures = $$('.paper__fig img, .publication-card > img');
+  const figures = $$('.paper__fig img, .theme__fig img');
   if (figures.length) {
     const box = document.createElement('div');
     box.className = 'lightbox';

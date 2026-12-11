@@ -7,6 +7,7 @@ author_profile: true
 
 <div class="info-page-shell">
   <section class="info-page-intro">
+    <p class="kicker">Teaching</p>
     <h1>Teaching</h1>
     <p>
       My teaching and course-service experience is currently centered on graduate coursework at Westlake University,
