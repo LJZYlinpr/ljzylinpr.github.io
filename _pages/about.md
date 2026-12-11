@@ -11,6 +11,7 @@ redirect_from:
 <section class="hero">
   <canvas class="hero__net" id="heroNet" aria-hidden="true"></canvas>
   <div class="hero__text">
+    <img class="hero__avatar" src="/images/linpeiran.jpg" alt="Peiran Lin" width="104" height="104">
     <p class="kicker">PhD Student in Biology &middot; Westlake University</p>
     <h1 class="hero__title">I build <b>interpretable AI</b> for biology, to understand life <b>one cell at a time</b>.</h1>
     <p class="hero__lead">
@@ -110,6 +111,18 @@ redirect_from:
       <a class="arrow-link" href="https://github.com/LJZYlinpr/Bio-Opt">Bio-Opt on GitHub <span aria-hidden="true">&nearr;</span></a>
     </article>
   </div>
+  <div class="papers-row">
+    <p class="papers-row__label">Selected papers</p>
+    <ul class="papers-row__list">
+      <li><a href="/research/#etf"><figure class="papers-row__fig"><img src="/images/2.png" alt="Graphical abstract of EmbryoTempoFormer: clip-based developmental tempo inference from zebrafish time-lapse microscopy" loading="lazy"></figure><span class="papers-row__cap">EmbryoTempoFormer &middot; 2026</span></a></li>
+      <li><a href="/research/#counselor"><figure class="papers-row__fig"><img src="/images/1.png" alt="Graphical abstract of the virtual psychological counselor framework" loading="lazy"></figure><span class="papers-row__cap">Virtual counselor &middot; 2024</span></a></li>
+      <li><a href="/research/#zhengella"><figure class="papers-row__fig"><img src="/images/4.png" alt="First page of the Zhengella sedimenti and Phycobacter sedimenti paper" loading="lazy"></figure><span class="papers-row__cap">Zhengella &amp; Phycobacter &middot; 2025</span></a></li>
+      <li><a href="/research/#shimia"><figure class="papers-row__fig"><img src="/images/3.png" alt="First page of the Shimia fortis paper in Current Microbiology" loading="lazy"></figure><span class="papers-row__cap">Shimia fortis &middot; 2026</span></a></li>
+      <li><a href="/research/#visual"><figure class="papers-row__fig"><img src="/images/6.png" alt="First page of the eco-corona visual toxicity paper in Environmental Science &amp; Technology Letters" loading="lazy"></figure><span class="papers-row__cap">Eco-corona visual toxicity &middot; 2025</span></a></li>
+      <li><a href="/research/#neuro"><figure class="papers-row__fig"><img src="/images/5.png" alt="First page of the neurobehavioral toxicity paper in Environmental Pollution" loading="lazy"></figure><span class="papers-row__cap">Neurobehavioral toxicity &middot; 2024</span></a></li>
+    </ul>
+    <a class="arrow-link" href="/research/">All papers and introductions <span aria-hidden="true">&rarr;</span></a>
+  </div>
   <div class="undergrad">
     <div class="undergrad__text">
       <p class="undergrad__label">Undergraduate research</p>
@@ -119,10 +132,6 @@ redirect_from:
         <a class="arrow-link" href="/research/#microbes">Microbial diversity and genomics <span aria-hidden="true">&rarr;</span></a>
         <a class="arrow-link" href="/research/#toxicology">Micro- and nanoplastics in the ocean <span aria-hidden="true">&rarr;</span></a>
       </p>
-    </div>
-    <div class="undergrad__figs">
-      <a class="undergrad__fig" href="/research/#microbes"><img src="/images/4.png" alt="First page of the Zhengella sedimenti and Phycobacter sedimenti paper" loading="lazy"></a>
-      <a class="undergrad__fig" href="/research/#toxicology"><img src="/images/6.png" alt="First page of the eco-corona visual toxicity paper in Environmental Science &amp; Technology Letters" loading="lazy"></a>
     </div>
   </div>
 </section>

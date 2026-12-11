@@ -45,14 +45,14 @@ redirect_from:
   </header>
   <h3 class="subhead">Papers</h3>
   <div class="papers">
-    <article class="paper">
+    <article class="paper" id="etf">
       <figure class="paper__fig"><img src="/images/2.png" alt="Graphical abstract of EmbryoTempoFormer: clip-based developmental tempo inference from zebrafish time-lapse microscopy" loading="lazy"></figure>
       <h4 class="paper__title">EmbryoTempoFormer: clip-based developmental tempo inference from zebrafish brightfield time-lapse microscopy</h4>
       <p class="paper__meta"><em>Artificial Intelligence in the Life Sciences</em> &middot; 2026 &middot; Second author</p>
       <p class="paper__intro">This study develops a clip-based model for estimating developmental tempo from zebrafish time-lapse microscopy, linking representation learning to quantitative developmental dynamics.</p>
       <p class="paper__links"><a class="chip" href="https://doi.org/10.1016/j.ailsci.2026.100170">DOI</a></p>
     </article>
-    <article class="paper">
+    <article class="paper" id="counselor">
       <figure class="paper__fig"><img src="/images/1.png" alt="Graphical abstract of the virtual psychological counselor framework" loading="lazy"></figure>
       <h4 class="paper__title">Building a Virtual Psychological Counselor by Integrating EEG Emotion Detection with Large-Scale NLP Models</h4>
       <p class="paper__meta"><em>ICBioMed 2023</em> &middot; 2024 &middot; Co-first author</p>
@@ -95,14 +95,14 @@ redirect_from:
   </header>
   <h3 class="subhead">Papers</h3>
   <div class="papers">
-    <article class="paper">
+    <article class="paper" id="zhengella">
       <figure class="paper__fig"><img src="/images/4.png" alt="First page of the Zhengella sedimenti and Phycobacter sedimenti paper in Antonie van Leeuwenhoek" loading="lazy"></figure>
       <h4 class="paper__title">Zhengella sedimenti sp. nov. and Phycobacter sedimenti sp. nov., two novel bacteria isolated from coastal sediment with genomic and metabolic analysis</h4>
       <p class="paper__meta"><em>Antonie van Leeuwenhoek</em> &middot; 2025 &middot; Independent first author</p>
       <p class="paper__intro">This independent first-author study reports two novel bacterial species from coastal sediment and integrates genomic and metabolic analyses to support their taxonomic characterization.</p>
       <p class="paper__links"><a class="chip" href="https://doi.org/10.1007/s10482-025-02120-w">DOI</a></p>
     </article>
-    <article class="paper">
+    <article class="paper" id="shimia">
       <figure class="paper__fig"><img src="/images/3.png" alt="First page of the Shimia fortis paper in Current Microbiology" loading="lazy"></figure>
       <h4 class="paper__title">Shimia fortis sp. nov., Isolated from Marine Sediment</h4>
       <p class="paper__meta"><em>Current Microbiology</em> &middot; 2026 &middot; Second author</p>
@@ -140,14 +140,14 @@ redirect_from:
   </header>
   <h3 class="subhead">Papers</h3>
   <div class="papers">
-    <article class="paper">
+    <article class="paper" id="visual">
       <figure class="paper__fig"><img src="/images/6.png" alt="First page of the eco-corona visual toxicity paper in Environmental Science &amp; Technology Letters" loading="lazy"></figure>
       <h4 class="paper__title">Aggravated Visual Toxicity of Eco-Corona on Micro(Nano)Plastics in Marine Medaka</h4>
       <p class="paper__meta"><em>Environmental Science &amp; Technology Letters</em> &middot; 2025</p>
       <p class="paper__intro">This paper examines how eco-corona formation on micro or nanoplastics aggravates visual toxicity in marine medaka, highlighting a biologically realistic pathway for nanoplastic hazard amplification.</p>
       <p class="paper__links"><a class="chip" href="https://doi.org/10.1021/acs.estlett.5c00289">DOI</a></p>
     </article>
-    <article class="paper">
+    <article class="paper" id="neuro">
       <figure class="paper__fig"><img src="/images/5.png" alt="First page of the neurobehavioral toxicity paper in Environmental Pollution" loading="lazy"></figure>
       <h4 class="paper__title">Neurobehavioral toxicity induced by combined exposure of micro or nanoplastics and triphenyltin in marine medaka</h4>
       <p class="paper__meta"><em>Environmental Pollution</em> &middot; 2024 &middot; Co-first author</p>
