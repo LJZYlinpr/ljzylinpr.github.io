@@ -20,7 +20,6 @@
   const STEPS = 5;
   const STEP_TIME = 2.4;
   const LAYERS = ['atac', 'rna', 'protein', 'metabolite', 'literature', 'analysis'];
-  const CAPTION = 'Chromatin accessibility, transcripts, proteins and metabolites, read together with what the literature knows and an analysis loop that perturbs and explains.';
   const CAPTIONS = {
     atac: '01 ATAC. Where the chromatin is open, and which genes can be transcribed.',
     rna: '02 Transcriptome. The mRNA that the open chromatin produces.',
@@ -477,9 +476,10 @@
   /* ---------- interaction ---------- */
   const buttons = Array.from(section.querySelectorAll('.vcell__layer'));
   const caption = document.getElementById('vcellCaption');
+  const initialCaption = caption?.textContent;
   const syncFocus = () => {
     focus = hover || locked;
-    if (caption) caption.textContent = focus ? CAPTIONS[focus] : CAPTION;
+    if (caption) caption.textContent = focus ? CAPTIONS[focus] : initialCaption;
     buttons.forEach(btn => {
       btn.classList.toggle('is-active', btn.dataset.layer === focus);
       btn.setAttribute('aria-pressed', String(btn.dataset.layer === locked));
@@ -521,8 +521,11 @@
   /* ---------- run ---------- */
   readColors();
   fit();
-  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(canvas.parentElement);
-  else window.addEventListener('resize', fit);
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      if (canvas.width !== Math.round(canvas.parentElement.clientWidth * dpr)) requestAnimationFrame(fit);
+    }).observe(canvas.parentElement);
+  } else window.addEventListener('resize', fit);
   new MutationObserver(() => { readColors(); if (calm) draw(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
   if (calm) {
