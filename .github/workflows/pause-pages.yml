@@ -1,0 +1,18 @@
+name: Temporarily pause GitHub Pages
+
+on:
+  push:
+    branches: [master]
+    paths: [.github/workflows/pause-pages.yml]
+
+permissions:
+  pages: write
+
+jobs:
+  disable:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Disable the public site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method DELETE repos/${{ github.repository }}/pages
